@@ -23,7 +23,9 @@ gem "solid_cable"
 gem "pagy", "~> 9.3"
 
 # Rich text
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
+gem "mini_magick", require: false
+gem "ruby-vips", require: false
 
 # Deployment
 gem "kamal", require: false

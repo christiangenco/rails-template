@@ -1,5 +1,8 @@
 # Phase 7: Profile & Email Change
 
+> Dec 22, 2026: the email change part was removed from the template. Any signed-in person could make the app
+> email any address. People change their address at https://auth.gxb.vc only. Do not build it again from this plan.
+
 ## Goal
 
 Implement the profile page (edit name, view email) and the secure email change flow (request → verify via emailed link → confirm).

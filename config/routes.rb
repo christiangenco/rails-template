@@ -51,14 +51,9 @@ Rails.application.routes.draw do
     end
   end
 
-  # Profile & Email Change (Phase 7)
+  # Profile. No "change my email address" form here: a person changes it at
+  # https://auth.gxb.vc only (test/controllers/no_email_change_test.rb).
   resource :profile, only: [ :show, :update ]
-
-  namespace :users do
-    resources :email_addresses, only: [ :new, :create ] do
-      resource :confirmation, only: [ :show, :create ], module: :email_addresses
-    end
-  end
 
   # Redirect old paths
   get "/users/sign_in", to: redirect("/session/new")

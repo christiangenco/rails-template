@@ -1,6 +1,5 @@
 class User < ApplicationRecord
   include User::Deactivatable
-  include User::EmailAddressChangeable
 
   has_many :verification_codes, dependent: :destroy
   has_many :sessions, dependent: :destroy

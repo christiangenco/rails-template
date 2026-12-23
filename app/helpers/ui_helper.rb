@@ -92,7 +92,7 @@ module UiHelper
     url = url_for(request.query_parameters.merge(sort: sort_key, dir: new_dir))
 
     content_tag(:th, class: "px-4 py-3 #{align_class} text-xs font-medium uppercase tracking-wider #{active_class}") do
-      link_to("#{label}#{arrow}".html_safe, url, class: "hover:text-gray-900 dark:hover:text-gray-100 group")
+      link_to(safe_join([ label, arrow ]), url, class: "hover:text-gray-900 dark:hover:text-gray-100 group")
     end
   end
 

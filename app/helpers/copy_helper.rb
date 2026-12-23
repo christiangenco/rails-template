@@ -11,10 +11,9 @@ module CopyHelper
 
     # Build Alpine x-data
     if from
-      copy_action = "navigator.clipboard.writeText(document.querySelector('#{from}').textContent.trim())"
+      copy_action = "navigator.clipboard.writeText(document.querySelector(#{from.to_json}).textContent.trim())"
     else
-      escaped_value = value.to_s.gsub("'", "\\\\'")
-      copy_action = "navigator.clipboard.writeText('#{escaped_value}')"
+      copy_action = "navigator.clipboard.writeText(#{value.to_s.to_json})"
     end
 
     alpine_data = {
@@ -34,11 +33,11 @@ module CopyHelper
       <<~HTML.html_safe
         <span x-show="!copied" class="inline-flex items-center gap-2">
           #{icon(icon, class: "size-5")}
-          <span>#{text}</span>
+          <span>#{ERB::Util.html_escape(text)}</span>
         </span>
         <span x-show="copied" x-cloak class="inline-flex items-center gap-2">
           #{icon(copied_icon, class: "size-5")}
-          <span>#{copied_text}</span>
+          <span>#{ERB::Util.html_escape(copied_text)}</span>
         </span>
       HTML
     end

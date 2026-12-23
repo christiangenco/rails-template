@@ -13,7 +13,7 @@
   }
 %>
 
-<div x-data='columnFilter(<%= raw json_escape(config.to_json) %>)' class="inline-flex items-center">
+<div x-data="columnFilter(<%= config.to_json %>)" class="inline-flex items-center">
   <button type="button" x-ref="trigger" @click="toggle()"
     class="w-full flex items-center justify-between gap-1 hover:text-gray-900 dark:hover:text-gray-200 group">
     <span class="flex items-center gap-1">

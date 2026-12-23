@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Before Rails' own route, so this one wins: an upload needs a sign-in.
+  post "/rails/active_storage/direct_uploads" => "direct_uploads#create"
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

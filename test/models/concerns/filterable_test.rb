@@ -4,7 +4,7 @@ require "test_helper"
 # test does not depend on any application model. Covers every operator across the
 # :text, :enum, :number, and :date types, plus active_filters_from. The :date
 # coverage (gte/lte ranges, NULL is_empty/is_not_empty, no-op on unparseable
-# input) is ported from taphealth-pipeline, the canonical copy of this concern.
+# input) is ported from another app of ours, the canonical copy of this concern.
 class FilterableTest < ActiveSupport::TestCase
   # A bare ApplicationRecord that includes Filterable and is backed by an
   # in-test temp table, so the concern can be exercised without app models.
@@ -120,7 +120,7 @@ class FilterableTest < ActiveSupport::TestCase
                  filter(:price, "between" => "15..").sort_by(&:id)
   end
 
-  # --- date operators (ported from taphealth-pipeline) ---
+  # --- date operators (ported from another app of ours) ---
 
   test "date gte returns rows on or after the date" do
     assert_equal [ @beta, @gamma ].sort_by(&:id),

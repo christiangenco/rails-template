@@ -101,7 +101,7 @@ the setup flag, instead of starting with a nil password.
 
 ## GXB Chat Widget Integration
 
-GXB apps that embed the chat.gxb.vc widget need to provision `ProjectMembership` records on chat.gxb.vc at login time, or users will see "Access Denied" in the sidebar. See digi and another app of ours for working examples.
+GXB apps that embed the chat.gxb.vc widget need to provision `ProjectMembership` records on chat.gxb.vc at login time, or users will see "Access Denied" in the sidebar. See other apps of ours for working examples.
 
 ### Setup checklist
 

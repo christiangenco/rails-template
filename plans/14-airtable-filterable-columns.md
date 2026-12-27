@@ -2,13 +2,13 @@
 
 ## Context
 
-Digi (digi.gxb.vc) has a great Airtable-style column filtering system where clicking any table header opens a dropdown with sort controls and type-specific filters (text search, enum checkboxes, number ranges). This should be built into the rails-template as default infrastructure so every new project gets it for free.
+Another app of ours has a great Airtable-style column filtering system where clicking any table header opens a dropdown with sort controls and type-specific filters (text search, enum checkboxes, number ranges). This should be built into the rails-template as default infrastructure so every new project gets it for free.
 
 ## What to Add
 
 ### 1. Filterable Concern (`app/models/concerns/filterable.rb`)
 
-Port from digi. Provides:
+Port from another app of ours. Provides:
 - `filterable :column, type: :text/:enum/:number, label: "Label"` — DSL for declaring filterable columns on any model
 - `Model.apply_filters(scope, params[:f])` — applies `f[col][op]=value` URL params to AR scope
 - `Model.active_filters_from(params[:f])` — returns array of active filter descriptions for pill UI
@@ -16,13 +16,13 @@ Port from digi. Provides:
 
 ### 2. FiltersFromParams Controller Concern (`app/controllers/concerns/filters_from_params.rb`)
 
-Port from digi. Provides:
+Port from another app of ours. Provides:
 - `apply_url_filters(scope)` — applies `params[:f]` to any AR scope whose model includes Filterable
 - `apply_url_sorting(scope, sort_map, default_sort:, default_dir:)` — applies `params[:sort]`/`params[:dir]` using a column mapping
 
 ### 3. Alpine.js Column Filter Component (`app/javascript/alpine/column_filter.js`)
 
-Port from digi. Handles:
+Port from another app of ours. Handles:
 - Dropdown open/close with click-outside dismiss
 - URL building from filter state (no form submission — Turbo.visit)
 - Sort direction toggle
@@ -30,14 +30,14 @@ Port from digi. Handles:
 
 ### 4. Filterable TH Partial (`app/views/shared/_filterable_th.html.erb`)
 
-Port from digi. Server-renders:
+Port from another app of ours. Server-renders:
 - Sort arrow indicators
 - Active filter dot
 - Dropdown with sort/filter controls (type-specific)
 
 ### 5. Filter Pills Partial (`app/views/shared/_filter_pills.html.erb`)
 
-Port from digi. Shows active filter tags with remove buttons and "Clear all" link.
+Port from another app of ours. Shows active filter tags with remove buttons and "Clear all" link.
 
 ### 6. UI Helper Methods
 
@@ -55,7 +55,7 @@ Add to `app/helpers/ui_helper.rb` (or `application_helper.rb`):
 
 ## Source Files to Copy From
 
-All from `~/projects/digi`:
+All from another app of ours:
 - `app/models/concerns/filterable.rb`
 - `app/controllers/concerns/filters_from_params.rb`
 - `app/javascript/alpine/column_filter.js`
